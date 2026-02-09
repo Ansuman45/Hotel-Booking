@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Spcl - Luxury Hotel Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <div class="hero-side">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="hotel-brand">
+                    <div class="brand-logo">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h1 class="hotel-name">Hotel Spcl</h1>
+                    <p class="hotel-tagline">Where Luxury Meets Comfort</p>
+                </div>
+                
+                <div class="hero-features">
+                    <div class="feature">
+                        <i class="fas fa-wifi"></i>
+                        <span>Free High-Speed WiFi</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-swimming-pool"></i>
+                        <span>Infinity Pool</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-spa"></i>
+                        <span>Spa & Wellness Center</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-utensils"></i>
+                        <span>5-Star Restaurant</span>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <div class="quote-mark">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="quote">"Exquisite service and breathtaking views. Our stay at Elite Suites was nothing short of perfect!"</p>
+                    <div class="guest">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" alt="Sarah Johnson" class="guest-photo">
+                        <div class="guest-info">
+                            <h4>Biswajit Swain</h4>
+                            <p>Verified Guest</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="booking-side">
+            <div class="booking-container">
+                <div class="booking-header">
+                    <div class="step-indicator">
+                        <div class="step active">
+                            <span class="step-number">1</span>
+                            <span class="step-text">Dates</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <span class="step-text">Room & Guests</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <span class="step-text">Confirm</span>
+                        </div>
+                    </div>
+                    
+                    <h2 class="booking-title">Book Your Stay</h2>
+                    <p class="booking-subtitle">Fill in your details below to reserve your luxury experience</p>
+                </div>
+
+                <form id="bookingForm" class="booking-form" novalidate>
+                    <!-- Dates Section -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="far fa-calendar"></i>
+                            Select Your Dates
+                        </h3>
+                        
+                        <div class="date-cards">
+                            <div class="date-card" id="checkin-card">
+                                <div class="date-card-header">
+                                    <i class="fas fa-sign-in-alt"></i>
+                                    <span>CHECK-IN</span>
+                                </div>
+                                <div class="date-card-body">
+                                    <input type="date" id="checkin" name="checkin" required>
+                                    <div class="date-display">
+                                        <span class="day" id="checkin-day">--</span>
+                                        <span class="date" id="checkin-date">-- --- ----</span>
+                                    </div>
+                                </div>
+                                <div class="date-card-error" id="checkin-error"></div>
+                            </div>
+                            
+                            <div class="nights-indicator">
+                                <div class="nights-count" id="nights-count">0</div>
+                                <span>nights</span>
+                            </div>
+                            
+                            <div class="date-card" id="checkout-card">
+                                <div class="date-card-header">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    <span>CHECK-OUT</span>
+                                </div>
+                                <div class="date-card-body">
+                                    <input type="date" id="checkout" name="checkout" required>
+                                    <div class="date-display">
+                                        <span class="day" id="checkout-day">--</span>
+                                        <span class="date" id="checkout-date">-- --- ----</span>
+                                    </div>
+                                </div>
+                                <div class="date-card-error" id="checkout-error"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Room Selection -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-bed"></i>
+                            Choose Your Room
+                        </h3>
+                        
+                        <div class="room-options">
+                            <div class="room-option" data-room="deluxe">
+                                <div class="room-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="room-details">
+                                    <h4>Deluxe Room</h4>
+                                    <p class="room-desc">City view • King bed </p>
+                                    <div class="room-price">
+                                        <span class="price">999</span>
+                                        <span class="per-night">/ night</span>
+                                    </div>
+                                </div>
+                                <div class="room-selector">
+                                    <div class="radio-btn"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="room-option" data-room="premium">
+                                <div class="room-icon">
+                                    <i class="fas fa-gem"></i>
+                                </div>
+                                <div class="room-details">
+                                    <h4>Premium Suite</h4>
+                                    <p class="room-desc">Ocean view • Private balcony </p>
+                                    <div class="room-price">
+                                        <span class="price">1499</span>
+                                        <span class="per-night">/ night</span>
+                                    </div>
+                                </div>
+                                <div class="room-selector">
+                                    <div class="radio-btn"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="room-option" data-room="executive">
+                                <div class="room-icon">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <div class="room-details">
+                                    <h4>Executive Suite</h4>
+                                    <p class="room-desc">Panoramic view • Jacuzzi </p>
+                                    <div class="room-price">
+                                        <span class="price">1,999</span>
+                                        <span class="per-night">/ night</span>
+                                    </div>
+                                </div>
+                                <div class="room-selector">
+                                    <div class="radio-btn"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="room-option" data-room="presidential">
+                                <div class="room-icon">
+                                    <i class="fas fa-landmark"></i>
+                                </div>
+                                <div class="room-details">
+                                    <h4>Presidential Suite</h4>
+                                    <p class="room-desc">360° view • Butler service </p>
+                                    <div class="room-price">
+                                        <span class="price">2,599</span>
+                                        <span class="per-night">/ night</span>
+                                    </div>
+                                </div>
+                                <div class="room-selector">
+                                    <div class="radio-btn"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <input type="hidden" id="roomType" name="roomType" required>
+                        <div class="error-message" id="roomtype-error"></div>
+                    </div>
+
+                    <!-- Guests -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-users"></i>
+                            Guest Information
+                        </h3>
+                        
+                        <div class="guest-selector">
+                            <div class="guest-counter">
+                                <div class="counter-label">
+                                    <i class="fas fa-user-friends"></i>
+                                    <span>Adults</span>
+                                </div>
+                                <div class="counter-controls">
+                                    <button type="button" class="counter-btn" data-action="decrease" data-target="adults">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <span class="counter-value" id="adults-count">2</span>
+                                    <button type="button" class="counter-btn" data-action="increase" data-target="adults">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="guest-counter">
+                                <div class="counter-label">
+                                    <i class="fas fa-child"></i>
+                                    <span>Children</span>
+                                    <span class="counter-sub">(Under 12)</span>
+                                </div>
+                                <div class="counter-controls">
+                                    <button type="button" class="counter-btn" data-action="decrease" data-target="children">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <span class="counter-value" id="children-count">0</span>
+                                    <button type="button" class="counter-btn" data-action="increase" data-target="children">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="guest-info-note">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Maximum 4 guests per room. Children under 12 stay free.</span>
+                        </div>
+                    </div>
+
+                    <!-- Special Requests -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-concierge-bell"></i>
+                            Special Requests
+                        </h3>
+                        
+                        <div class="request-options">
+                            <div class="request-option" data-request="early-checkin">
+                                <div class="request-checkbox">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <span>Early Check-in (before 2 PM)</span>
+                            </div>
+                            
+                            <div class="request-option" data-request="late-checkout">
+                                <div class="request-checkbox">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <span>Late Check-out (after 12 PM)</span>
+                            </div>
+                            
+                            <div class="request-option" data-request="airport-pickup">
+                                <div class="request-checkbox">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <span>Airport Pickup Service</span>
+                            </div>
+                            
+                            <div class="request-option" data-request="romantic">
+                                <div class="request-checkbox">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <span>Romantic Package</span>
+                            </div>
+                        </div>
+                        
+                        <div class="custom-request">
+                            <label for="customRequest">
+                                <i class="fas fa-comment-alt"></i>
+                                Additional Requests
+                            </label>
+                            <textarea 
+                                id="customRequest" 
+                                name="customRequest" 
+                                rows="3" 
+                                placeholder="Any other special requests or requirements..."
+                            ></textarea>
+                            <div class="char-counter">
+                                <span id="char-count">0</span>/200 characters
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Price Summary -->
+                    <div class="price-summary">
+                        <div class="summary-header">
+                            <h4><i class="fas fa-receipt"></i> Booking Summary</h4>
+                            <button type="button" class="summary-toggle" id="summaryToggle">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="summary-content" id="summaryContent">
+                            <div class="summary-item">
+                                <span class="item-label">Room rate per night</span>
+                                <span class="item-value" id="room-rate">0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="item-label">Number of nights</span>
+                                <span class="item-value" id="nights">0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="item-label">Room total</span>
+                                <span class="item-value" id="room-total">0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="item-label">Service fee</span>
+                                <span class="item-value" id="service-fee">0</span>
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-total">
+                                <span class="total-label">Total Amount</span>
+                                <span class="total-value" id="total-amount"></span>
+                            </div>
+                            <div class="summary-note">
+                                <i class="fas fa-info-circle"></i>
+                                <span>Free cancellation up to 48 hours before check-in</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="submit-section">
+                        <div class="terms-agreement">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="terms" name="terms" required>
+                                <span class="checkmark"></span>
+                                <span class="terms-text">
+                                    I agree to the 
+                                    <a href="#" class="terms-link">Terms & Conditions</a> 
+                                    and 
+                                    <a href="#" class="terms-link">Privacy Policy</a>
+                                </span>
+                            </label>
+                            <div class="error-message" id="terms-error"></div>
+                        </div>
+                        
+                        <div class="submit-buttons">
+                            <button type="button" class="btn btn-clear" id="clearBtn">
+                                <i class="fas fa-times"></i>
+                                Clear All
+                            </button>
+                            <button type="submit" class="btn btn-book">
+                                <i class="fas fa-lock"></i>
+                                Book Now & Pay
+                                <span class="btn-price" id="btn-total">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Security & Contact -->
+                <div class="security-info">
+                    <div class="security-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>SSL Secure Payment</span>
+                    </div>
+                    <div class="security-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>24/7 Support: 1-888-ELITE-HELP</span>
+                    </div>
+                    <div class="security-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Instant Confirmation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="successModal" class="modal-overlay">
+            <div class="modal-container">
+                <div class="modal-success">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 class="success-title">Booking Confirmed!</h3>
+                    <p class="success-message">Your luxury experience at Elite Suites is now reserved</p>
+                    
+                    <div class="booking-details-modal">
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-key"></i>
+                            </div>
+                            <div class="detail-info">
+                                <span class="detail-label">Booking Reference</span>
+                                <span class="detail-value" id="bookingRef">EL-84392X</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-calendar-day"></i>
+                            </div>
+                            <div class="detail-info">
+                                <span class="detail-label">Check-in</span>
+                                <span class="detail-value" id="confirmCheckin">-- --- ----</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-calendar-week"></i>
+                            </div>
+                            <div class="detail-info">
+                                <span class="detail-label">Check-out</span>
+                                <span class="detail-value" id="confirmCheckout">-- --- ----</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                            <div class="detail-info">
+                                <span class="detail-label">Room Type</span>
+                                <span class="detail-value" id="confirmRoom">--</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <div class="detail-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="detail-info">
+                                <span class="detail-label">Guests</span>
+                                <span class="detail-value" id="confirmGuests">--</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card highlight">
+                            <div class="detail-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="detail-info">
+                                <span class="detail-label">Total Amount</span>
+                                <span class="detail-value" id="confirmTotal">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="confirmation-note">
+                        A confirmation email has been sent to your email address with all booking details.
+                        Our concierge team will contact you within 24 hours.
+                    </p>
+                    
+                    <div class="modal-actions">
+                        <button class="btn btn-secondary" id="printBtn">
+                            <i class="fas fa-print"></i>
+                            Print Details
+                        </button>
+                        <button class="btn btn-primary" id="newBookingBtn">
+                            <i class="fas fa-plus"></i>
+                            New Booking
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
